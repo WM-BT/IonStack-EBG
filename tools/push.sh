@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 一键配 remote 并推送： bash tools/push.sh <github-user> [repo-name]
 set -eu
-U="${1:-}"; R="${2:-EBG-AN00-Root}"
+U="${1:-}"; R="${2:-Ebgisk}"
 [ -n "$U" ] || { echo "用法: bash tools/push.sh <github-user> [repo-name]"; exit 2; }
 cd "$(dirname "$0")/.."
 git remote remove origin 2>/dev/null || true

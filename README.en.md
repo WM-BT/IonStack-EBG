@@ -1,4 +1,4 @@
-# EBG-AN00 One-Click Root Toolkit (CVE-2026-43499)
+# Ebgisk — EBG-AN00 One-Click Root Toolkit (CVE-2026-43499)
 
 > **Honor 30 Pro (EBG-AN00) · Kirin 990 · HarmonyOS 4.2.0.121 · Linux 5.10.43 · aarch64**
 > Kernel exploit (CVE-2026-43499) port + Magisk live install + Zygisk / LSPosed

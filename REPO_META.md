@@ -2,7 +2,7 @@
 
 ## 仓库名
 
-`EBG-AN00-Root`
+`Ebgisk`
 （备选：`Kirin990-EBG-Root`、`EBG-Root`）
 
 ## Description（英文，GitHub 限制 350 字符）
@@ -26,8 +26,8 @@ harmonyos kirin990 cve-2026-43499 android-root magisk zygisk lsposed kernel-expl
 ## 首次推送
 
 ```bash
-cd EBG-AN00-Root
-git remote add origin git@github.com:<账号>/EBG-AN00-Root.git
+cd Ebgisk
+git remote add origin git@github.com:<账号>/Ebgisk.git
 git push -u origin main
 ```
 
@@ -60,10 +60,10 @@ git push -u origin main
    ```bash
    ssh-keygen -t ed25519 -C "ebg-root" -f ~/.ssh/id_ed25519_ebg
    cat ~/.ssh/id_ed25519_ebg.pub        # 贴到 GitHub
-   git remote set-url origin git@github.com:<账号>/EBG-AN00-Root.git
+   git remote set-url origin git@github.com:<账号>/Ebgisk.git
    ```
 3. **临时 PAT**：GitHub → Settings → Developer settings → Fine-grained token，
    只勾选**这一个仓库**的 `Contents: Read and write`，有效期设 1 天；用完立刻撤销。
-   用法：`git remote set-url origin https://<TOKEN>@github.com/<账号>/EBG-AN00-Root.git`
+   用法：`git remote set-url origin https://<TOKEN>@github.com/<账号>/Ebgisk.git`
 
 > 无论哪种，都不要用"密码"方式推送（GitHub 早已不支持密码，只有 PAT / SSH / gh 登录）。
