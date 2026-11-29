@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 上游项目（IonStack-HW）
+    url: https://github.com/qwe28256/IonStack-HW
+    about: 漏洞链本身的问题可以先看上游
+  - name: 参考实现（LIO-AL00-Proot）
+    url: https://github.com/djakh564/LIO-AL00-Proot
+    about: 工程组织与 Magisk live 安装思路的来源

@@ -1,0 +1,14 @@
+name: syntax
+on: [push, pull_request]
+jobs:
+  bash-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n on all scripts
+        run: |
+          set -e
+          for f in $(git ls-files '*.sh'); do
+            echo "check $f"
+            bash -n "$f"
+          done
