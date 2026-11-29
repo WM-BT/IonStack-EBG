@@ -884,6 +884,12 @@ int try_cfi_stage(void) {
     }
     if (df) { fprintf(df, "== DUMP_AT end ==\n"); fclose(df); }
   }
+  if (getenv("STOP_AFTER_POKE")) {
+    pr_success("[POKE] stop after dump/poke\n");
+    fflush(stdout);
+    _exit(0);
+  }
+
 
   /* ★ 2026-11-29 撤回 LIO_DIRECT_CRED：
    * task_struct / cred 都是 slab 对象，configfs 原语是 copy_to_user/from_user，
