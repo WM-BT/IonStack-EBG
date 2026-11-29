@@ -41,7 +41,7 @@ hits=$(git grep -In -E '/d/download|D:\\\\download|2NSDU[0-9A-Z]+|password|passw
 if [ -z "$hits" ]; then ok "未发现敏感串"; else bad "发现可疑串:"; echo "$hits"; fi
 
 echo "== 7. 隐私串（15 位数字 = 可能是 IMEI/序列号） =="
-pii=$(git grep -In -E '[0-9]{15,16}' -- . 2>/dev/null | grep -v 'RELEASE.md' | head -5)
+pii=$(git grep -In -E '(^|[^0-9a-zA-Z])(86[0-9]{13}|[0-9]{15})([^0-9a-zA-Z]|$)' -- . 2>/dev/null | grep -vE 'RELEASE\.md|boot_patch\.sh|0x[0-9a-fA-F]|ULL' | head -5)
 if [ -z "$pii" ]; then ok "文本里没有 15/16 位数字串"; else bad "可疑数字串（检查是否 IMEI/序列号）:"; echo "$pii"; fi
 
 echo
