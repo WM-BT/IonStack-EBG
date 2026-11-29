@@ -822,6 +822,69 @@ int try_cfi_stage(void) {
     _exit(0);
   }
 
+  /* ===== DUMP_AT / POKE_AT（2026-11-29 新增，屏幕超频侦察用）=====
+   * 在 configfs 通道仍然有效时执行任意内核读/写：
+   *   DUMP_AT="<off>:<len>[,<off>:<len>...]"  -> 读并 hexdump 到 /data/local/tmp/dump.txt
+   *   POKE_AT="<off>:<hex64le>"               -> 写 8 字节
+   * off 为相对 KIMAGE_TEXT_BASE 的镜像地址（与 fops.c 里 0x03834858 那种写法一致）。
+   * 注意：只能碰 .data/.bss；slab 对象会被 HARDENED_USERCOPY 拦。
+   * 这两个开关只用于研究，不参与正常流程。
+   */
+  if (getenv("DUMP_AT") || getenv("POKE_AT")) {
+    const char *dspec = getenv("DUMP_AT");
+    FILE *df = fopen("/data/local/tmp/dump.txt", "a");
+    if (df) fprintf(df, "\n== DUMP_AT start ==\n");
+    if (dspec) {
+      char *dup = strdup(dspec), *sv = NULL;
+      for (char *tok = strtok_r(dup, ",", &sv); tok; tok = strtok_r(NULL, ",", &sv)) {
+        unsigned long long off = 0, len = 0;
+        if (sscanf(tok, "%llx:%llx", &off, &len) != 2 || len == 0 || len > 0x1000) {
+          pr_error("[DUMP] bad spec %s\n", tok);
+          continue;
+        }
+        unsigned char dbuf[0x1000];
+        memset(dbuf, 0, sizeof(dbuf));
+        uintptr_t da = canon_addr(KIMAGE_TEXT_BASE + off);
+        ssize_t dr = configfs_read_once(fd, da, dbuf, (size_t)len);
+        pr_success("[DUMP] off=%#llx addr=%016llx len=%#llx ret=%zd\n",
+                   off, (unsigned long long)da, len, dr);
+        if (df) {
+          fprintf(df, "--- %s addr=%016llx ret=%zd\n", tok, (unsigned long long)da, dr);
+          for (size_t i = 0; i < (size_t)len; i += 16) {
+            fprintf(df, "%04zx:", i);
+            for (size_t j = 0; j < 16 && i + j < (size_t)len; j++)
+              fprintf(df, " %02x", dbuf[i + j]);
+            fprintf(df, "\n");
+          }
+        }
+      }
+      free(dup);
+    }
+    const char *pspec = getenv("POKE_AT");
+    if (pspec) {
+      char *dup2 = strdup(pspec), *sv2 = NULL;
+      for (char *tok = strtok_r(dup2, ",", &sv2); tok; tok = strtok_r(NULL, ",", &sv2)) {
+        unsigned long long off = 0, val = 0;
+        if (sscanf(tok, "%llx:%llx", &off, &val) != 2) {
+          pr_error("[POKE] bad spec %s\n", tok);
+          continue;
+        }
+        uintptr_t pa = canon_addr(KIMAGE_TEXT_BASE + off);
+        uint64_t w64 = (uint64_t)val;
+        ssize_t wr = configfs_write_once(fd, pa, &w64, 8);
+        uint64_t rb = 0;
+        configfs_read_once(fd, pa, &rb, 8);
+        pr_success("[POKE] off=%#llx addr=%016llx want=%016llx ret=%zd readback=%016llx\n",
+                   off, (unsigned long long)pa, (unsigned long long)w64, wr,
+                   (unsigned long long)rb);
+        if (df) fprintf(df, "POKE %s -> ret=%zd readback=%016llx\n", tok, wr,
+                        (unsigned long long)rb);
+      }
+      free(dup2);
+    }
+    if (df) { fprintf(df, "== DUMP_AT end ==\n"); fclose(df); }
+  }
+
   /* ★ 2026-11-29 撤回 LIO_DIRECT_CRED：
    * task_struct / cred 都是 slab 对象，configfs 原语是 copy_to_user/from_user，
    * 对 slab 地址会触发 HARDENED_USERCOPY 的 usercopy_abort（BUG/panic）。
