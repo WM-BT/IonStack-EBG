@@ -1,0 +1,25 @@
+EBG-AN00 Root Toolkit
+Copyright 2026 (EBG port contributors)
+
+本项目是把下列上游工作移植到荣耀 30 Pro（EBG-AN00）的结果：
+
+1) IonStack-HW — https://github.com/qwe28256/IonStack-HW  (Apache-2.0)
+   本项目的 exploit 链（kernelsnitch / exp64 / fk3 / hvc3 / relay）源自该项目。
+
+2) LIO-AL00-Proot — https://github.com/djakh564/LIO-AL00-Proot  (GPL-3.0)
+   本项目的工程组织方式（src/targets/<T>）、一键复现包思路、
+   Magisk live 安装脚本（magisk-43499-device.sh）来自该项目。
+
+3) Hagisk — https://github.com/qwe28256/Hagisk
+   hu 客户端与 relay 协议。
+
+4) Magisk — https://github.com/topjohnwu/Magisk  (GPL-3.0)
+   repro/payload 下分发的 Magisk 31.1 二进制与 avd_setup.sh 移植版。
+
+5) Zygisk Next — https://github.com/Dr-TSNG/ZygiskNext  (GPL-3.0)
+6) LSPosed — https://github.com/LSPosed/LSPosed  (Apache-2.0)
+
+CVE-2026-43499 上游更多实现：
+- NebuSec/CyberMeowfia  (Apache-2.0)
+- BuSung-dev/CVE-2026-43499-S25U  (Apache-2.0)
+- F-19-F/IonStackQuest3

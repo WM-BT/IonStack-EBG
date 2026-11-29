@@ -1,0 +1,8 @@
+logs/
+build/
+*.img
+*.log
+*.apk
+*.zip
+.DS_Store
+Thumbs.db
