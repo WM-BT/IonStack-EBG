@@ -1,17 +1,19 @@
-# 截图占位
+# 截图清单
 
-发布前建议补这几张（放到本目录，文件名如下）：
-
-| 文件 | 内容 | 怎么拍 |
+| 文件 | 内容 | 状态 |
 | --- | --- | --- |
-| 01-su-id.png | `su -c id` 输出 uid=0 | 任意终端 App（如 Termux）里执行后截图 |
-| 02-magisk.png | Magisk 管理器首页（显示 31.1:MAGISK:R） | 打开 Magisk App 截图 |
-| 03-zygisk.png | Zygisk Next / 模块页（✅zygote） | Magisk → 模块 → Zygisk Next |
-| 04-lsposed.png | LSPosed 管理器（已激活） | 打开 LSPosed 截图 |
-| 05-mount.png | `mount -t tmpfs` = MOUNT_OK | 终端截图 |
+| 00-evidence-root.png | 真机终端输出：root / magisk / zygisk / lspd（渲染图） | ✅ |
+| 00-evidence-kernel.png | 真机终端输出：permissive / boot / vbmeta / kallsyms（渲染图） | ✅ |
+| 01-magisk.png | Magisk 管理器首页（31.1 / Zygisk 启用） | ✅ |
+| 02-lsposed.png | LSPosed 管理器（已激活 1.9.2 - Zygisk） | ✅ |
+| 04-modules.png | Magisk 模块页（Zygisk Next / LSPosed / ZN compat） | ✅ |
+| 03-about.png | 关于本机 | ⚠️ **故意不上传**：该页面会暴露 IMEI / 序列号 |
 
-拍完把 README.md 顶部加一行：
+## 重新拍摄
 
-```md
-<p align="center"><img src="docs/screenshots/02-magisk.png" width="260"> <img src="docs/screenshots/04-lsposed.png" width="260"></p>
+```bash
+# 手机解锁后：
+bash tools/shots.sh
 ```
+
+> 截「关于本机」前请确认已裁掉 序列号 / IMEI / MEID 区域，或干脆不拍。

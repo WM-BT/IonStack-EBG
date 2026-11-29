@@ -9,6 +9,7 @@ DIR=docs/screenshots
 mkdir -p "$DIR"
 
 shot(){
+  "$ADB" shell 'input keyevent 224' >/dev/null 2>&1; sleep 1        # 防止抓图前熄屏
   "$ADB" shell "screencap -p /data/local/tmp/_shot.png" >/dev/null 2>&1
   "$ADB" pull /data/local/tmp/_shot.png "$DIR/$1" >/dev/null 2>&1
   SZ=$(wc -c <"$DIR/$1" 2>/dev/null || echo 0)
@@ -24,6 +25,7 @@ unlocked(){
   esac
 }
 
+"$ADB" shell 'svc power stayon true' >/dev/null 2>&1                # 插电时常亮
 "$ADB" shell 'input keyevent 224' >/dev/null 2>&1; sleep 1
 if ! unlocked; then
   echo "!! 手机还锁着（当前是锁屏/通知栏）。请先解锁屏幕，再运行本脚本。"

@@ -40,6 +40,10 @@ echo "== 6. 敏感串（序列号 / 本机绝对路径 / 口令） =="
 hits=$(git grep -In -E '/d/download|D:\\\\download|2NSDU[0-9A-Z]+|password|passwd' -- . 2>/dev/null | grep -v 'REPO_META.md' | head -5)
 if [ -z "$hits" ]; then ok "未发现敏感串"; else bad "发现可疑串:"; echo "$hits"; fi
 
+echo "== 7. 隐私串（15 位数字 = 可能是 IMEI/序列号） =="
+pii=$(git grep -In -E '[0-9]{15,16}' -- . 2>/dev/null | grep -v 'RELEASE.md' | head -5)
+if [ -z "$pii" ]; then ok "文本里没有 15/16 位数字串"; else bad "可疑数字串（检查是否 IMEI/序列号）:"; echo "$pii"; fi
+
 echo
 if [ "$fail" = 0 ]; then echo "== 发布自检通过 =="; else echo "== 发布自检失败，请先修上面的项 =="; fi
 exit $fail

@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/01-magisk.png" width="230"> <img src="docs/screenshots/04-modules.png" width="230"> <img src="docs/screenshots/02-lsposed.png" width="230"><br>
+  <sub>Magisk 31.1（Zygisk 启用）· 模块页（Zygisk Next + LSPosed）· LSPosed 已激活</sub>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/00-evidence-root.png" width="720"><br>
   <img src="docs/screenshots/00-evidence-kernel.png" width="720"><br>
   <sub>真实终端输出（在 EBG-AN00 上现场采集后渲染成图，见 <code>docs/screenshots/</code>）</sub>
