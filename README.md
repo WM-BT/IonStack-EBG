@@ -140,6 +140,12 @@ adb shell 'su -c "ps -A -o PID,NAME | grep -w lspd"'
     └── ENV.md
 `~
 
+## 发布自检（改完文档/脚本后跑一遍）
+
+```bash
+bash tools/preflight.sh      # 语法 / 大文件 / README 死链 / 二进制哈希 / 敏感串
+```
+
 ## 从源码构建
 
 `~bash

@@ -96,6 +96,12 @@ lion-port/    C sources, organised per target (src/targets/EBG-AN00)
 docs/         porting log, pitfall log, offsets & verification, capability log, env
 `~
 
+Pre-release checks:
+
+```bash
+bash tools/preflight.sh      # syntax / big files / dead links / binary hashes / secrets
+```
+
 Build:
 
 `~bash
