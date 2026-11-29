@@ -13,9 +13,9 @@ echo "  跟踪文件: $(git ls-files | wc -l)"
 
 echo "== 2. 脚本语法 (bash -n) =="
 n=0
-for f in $(git ls-files '*.sh'); do
+while IFS= read -r -d "" f; do
   if bash -n "$f" 2>/dev/null; then n=$((n+1)); else bad "$f 语法错误"; fi
-done
+done < <(git -c core.quotePath=false ls-files -z -- "*.sh")
 ok "$n 个脚本语法通过"
 
 echo "== 3. 大文件 (>20MB 会被 GitHub 警告) =="
