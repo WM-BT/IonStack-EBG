@@ -1,9 +1,9 @@
-# Ebgisk — EBG-AN00 一键 root 工具链（CVE-2026-43499）
+# IonStack-EBG — EBG-AN00 一键 root 工具链（CVE-2026-43499）
 
 > **荣耀 30 Pro（EBG-AN00）· 麒麟 990 · HarmonyOS 4.2.0.121 · Linux 5.10.43 · aarch64**
 > 基于 CVE-2026-43499 的内核提权适配 + Magisk live 安装 + Zygisk / LSPosed
 >
-> 名字：**EBG**（荣耀 30 Pro 代号）+ **Magisk** → `Ebgisk`，与上游 [Hagisk](https://github.com/qwe28256/Hagisk)（Huawei+Magisk）同构。
+> 名字：沿用上游 **IonStack** 家族命名（IonStack-HW / IonStack-S22U / IonStackQuest3），`-EBG` 指本项目的目标机型（荣耀 30 Pro / EBG-AN00）。
 
 <p align="center">
   <b>一键提权 · uid=0 · MAC permissive · Magisk · Zygisk · LSPosed</b>
