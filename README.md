@@ -9,6 +9,12 @@
   <b>一键提权 · uid=0 · MAC permissive · Magisk · Zygisk · LSPosed</b>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/00-evidence-root.png" width="720"><br>
+  <img src="docs/screenshots/00-evidence-kernel.png" width="720"><br>
+  <sub>真实终端输出（在 EBG-AN00 上现场采集后渲染成图，见 <code>docs/screenshots/</code>）</sub>
+</p>
+
 ---
 
 ## 这是什么
